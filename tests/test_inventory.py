@@ -46,13 +46,13 @@ def test_item_empty_name_raises_value_error():
 
 @pytest.mark.parametrize("price", [-0.01, -10.0])
 def test_item_negative_price_raises_value_error(price):
-    #with pytest.raises(ValueError, match="price"):
-       # Item("apple", price=price)
+    with pytest.raises(ValueError, match="price"):
+        Item("apple", price=price)
 
 
 def test_item_negative_quantity_raises_value_error():
-    #with pytest.raises(ValueError, match="quantity"):
-        #Item("apple", price=10.0, quantity=-1)
+    with pytest.raises(ValueError, match="quantity"):
+        Item("apple", price=10.0, quantity=-1)
 
 
 # --- Inventory.add ---
@@ -64,23 +64,23 @@ def test_add_new_item_stores_with_quantity(empty_inventory):
     #assert found.quantity == 1
     #assert found.price == pytest.approx(2.5)
 
-#def test_add_existing_item_increases_quantity(inventory):
-    #inventory.add(Item("apple", 10.0), quantity=5)
-    #assert inventory.find("apple").quantity == 15
+def test_add_existing_item_increases_quantity(inventory):
+    inventory.add(Item("apple", 10.0), quantity=5)
+    assert inventory.find("apple").quantity == 15
 
 
 @pytest.mark.parametrize("quantity", [0, -1, -5])
 def test_add_non_positive_quantity_raises_value_error(empty_inventory, quantity):
-    #with pytest.raises(ValueError, match="positive"):
-        #empty_inventory.add(Item("apple", 10.0), quantity=quantity)
+    with pytest.raises(ValueError, match="positive"):
+        empty_inventory.add(Item("apple", 10.0), quantity=quantity)
 
 
 # --- Inventory.remove ---
 
 
 def test_remove_partial_quantity_decreases_stock(inventory):
-    #inventory.remove("apple", quantity=4)
-    #assert inventory.find("apple").quantity == 6
+    inventory.remove("apple", quantity=4)
+    assert inventory.find("apple").quantity == 6
 
 
 def test_remove_exact_quantity_deletes_item(inventory):
